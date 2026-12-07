@@ -22,10 +22,10 @@
       </header>
       <main class="glass">
         <h1>Privacy policy</h1>
-        <p class="meta">Last updated October 31, 2026</p>
+        <p class="meta">Last updated December 7, 2026</p>
 
         <h2>Who this covers</h2>
-        <p>Ledger is a personal dashboard written by and for Michael Kelley (the "owner"). It runs only on the owner's Mac. It is not offered to the public, and it has no other users. This policy describes exactly what Ledger does with data, including data it receives from Google.</p>
+        <p>Ledger is a personal dashboard written by and for Michael Kelley (the "owner"). It runs only on the owner's Mac. It is not offered to the public, and it has no other users. This policy describes exactly what Ledger does with data, including data it receives from Google and from the owner's bank accounts.</p>
 
         <h2>Google data Ledger accesses</h2>
         <p>With the owner's permission, Ledger requests two read-only Google permissions:</p>
@@ -35,28 +35,57 @@
         </ul>
         <p>Read-only means Ledger cannot send, delete, archive, or change email, and cannot create, change, or delete calendar events.</p>
 
+        <h2>Other accounts the owner can connect</h2>
+        <p>Each is optional, read-only, and connected only by the owner:</p>
+        <ul>
+          <li><strong>Zoho Mail</strong> (<code>ZohoMail.accounts.READ</code>, <code>ZohoMail.folders.READ</code>, <code>ZohoMail.messages.READ</code>): to show the owner's Zoho inbox beside Gmail.</li>
+          <li><strong>iCloud Calendar</strong>, through Apple's CalDAV server with an app-specific password: to show the owner's iCloud calendars and events.</li>
+          <li><strong>GitHub</strong>, with a read-only token the owner creates: to show activity on the owner's own repositories (commits, pull requests, issues, checks, and security alerts).</li>
+          <li><strong>Bank accounts through Plaid</strong>, described in the next section.</li>
+        </ul>
+
+        <h2>Bank accounts</h2>
+        <ul>
+          <li>With the owner's permission, Ledger connects to the owner's bank, card, loan, and investment accounts through <a href="https://plaid.com/legal/#end-user-privacy-policy">Plaid</a>. The owner signs in to each bank in Plaid's own window; Ledger never sees or stores bank passwords.</li>
+          <li>Ledger reads account names, types, the last four digits of account numbers, balances, transactions (date, amount, merchant or description, and Plaid's category), card statement details, loan and mortgage details, and investment holdings and their history. It asks Plaid for up to 180 days of past transactions when a bank is first connected.</li>
+          <li>This access is read-only: Ledger cannot move money, pay bills, trade, or change any account.</li>
+          <li>Plaid receives and holds this data in order to deliver it, under Plaid's own privacy policy. Ledger sends Plaid nothing about the owner beyond what connecting and syncing require.</li>
+          <li>Plaid includes a mortgage's property address, which Ledger discards and never stores.</li>
+          <li>Ledger keeps its copy of this data, and what it works out from it (budgets, bills, savings goals, cash flow, net worth, and balance history), in its local database on the owner's Mac. Each bank's access token is stored in the macOS Keychain.</li>
+        </ul>
+
         <h2>How the data is used</h2>
-        <p>Google data is used only to display the owner's own email and calendar to the owner, on the owner's Mac. If the owner turns an email into a to-do item, that item is saved locally on the same Mac.</p>
+        <p>Data from every connected account is used only to show the owner's own information to the owner, on the owner's Mac. If the owner turns an email into a to-do item, that item, with the email's subject, is saved locally on the same Mac.</p>
 
         <h2>Where the data is kept</h2>
         <ul>
-          <li>Ledger stores copies of recent messages and events in a local database on the owner's Mac (in <code>~/Library/Application Support/Ledger</code>), protected by the Mac's FileVault disk encryption. The copies are refreshed as Ledger syncs.</li>
-          <li>The Google sign-in token is stored in the macOS Keychain, never in the database or in any file.</li>
+          <li>Ledger stores its copies in a local database on the owner's Mac, in <code>~/Library/Application Support/Ledger</code>. The owner keeps the Mac's disk encrypted with FileVault. The copies are refreshed as Ledger syncs.</li>
+          <li>What is kept: for each inbox, the 50 most recent conversations, plus pinned and starred mail of any age, and the full text of messages the owner has opened; calendar events from 35 days ago to 70 days ahead; GitHub activity from the last 120 days; the 30 latest headlines per news feed; and bank data for as long as the bank stays connected.</li>
+          <li>Sign-in tokens and passwords (Google, Zoho, iCloud, GitHub, and each bank) are stored in the macOS Keychain, never in the database or in any file.</li>
+          <li>Backups: Ledger copies its database within the same folder once a day, keeping the last 7 daily and 4 weekly copies, and before each update to its database structure. Copies made before an update are kept until the owner deletes them.</li>
+          <li>Ledger writes a technical log to <code>~/Library/Logs/Ledger/ledger.log</code>, limited in size. Search text, sign-in codes, and tokens are removed from it before it is written.</li>
+          <li>Spreadsheet (CSV) exports are saved only where the owner chooses.</li>
           <li>Ledger only accepts connections from the same Mac; it cannot be reached from the network or the internet.</li>
         </ul>
 
         <h2>Sharing</h2>
         <ul>
-          <li>Ledger does not send Google data to any server or third party. There is no Ledger server. Data travels only between Google and the owner's Mac, over encrypted connections.</li>
-          <li>Google data is never sold, shared, or transferred to anyone, and is never used for advertising.</li>
-          <li>Google data is not used to develop, improve, or train artificial intelligence or machine learning models.</li>
+          <li>Ledger does not send Google data, or any other connected account's data, to any server or third party. There is no Ledger server. Data travels only between each provider and the owner's Mac, over encrypted connections.</li>
+          <li>Google data and bank data are never sold, shared, or transferred to anyone, and are never used for advertising.</li>
+          <li>Google data and bank data are not used to develop, improve, or train artificial intelligence or machine learning models.</li>
           <li>No person other than the owner reads it.</li>
         </ul>
-        <p>Ledger also fetches weather for a town the owner chooses, headlines from news feeds the owner adds, gold and silver spot prices (from gold-api.com, or goldprice.dev if it is unavailable), and the Federal Housing Finance Agency's public house price index, and can connect to the owner's other accounts. None of those requests include Google data. A price request names only the metal; it never includes what the owner holds or any other personal data.</p>
-
-        <h2>Investments, loans, home values, and receipts</h2>
+        <p>Ledger also fetches public information. None of these requests include Google data, bank data, or anything about the owner beyond the item named:</p>
         <ul>
-          <li>With the owner's permission, Ledger can read investment accounts (such as a 401(k) or IRA) and mortgage and loan details through Plaid: balances, holdings, interest rates, and payment dates. This access is read-only; Ledger cannot trade, move money, or change any account. Plaid includes a mortgage's property address, which Ledger discards and never stores.</li>
+          <li>Weather from <a href="https://open-meteo.com">Open-Meteo</a>, for a town the owner chooses: the town's name when the owner looks it up, then its coordinates.</li>
+          <li>Headlines from the news feeds the owner adds, from each feed's own site. Ledger only reads feeds on the public internet.</li>
+          <li>Gold and silver spot prices from gold-api.com, or goldprice.dev if it is unavailable. A price request names only the metal, never what the owner holds.</li>
+          <li>The Federal Housing Finance Agency's public house price index, as one nationwide file.</li>
+        </ul>
+        <p>Each of these sites, like any website, sees the internet address of the owner's network when Ledger connects.</p>
+
+        <h2>Home values and receipts</h2>
+        <ul>
           <li>To estimate a home's value, Ledger downloads the Federal Housing Finance Agency's public house price index as one nationwide file. The download includes nothing about the owner or the home: no address and no ZIP code.</li>
           <li>Receipts and photos the owner attaches to an asset are stored only in Ledger's data folder on the owner's Mac. They are never uploaded anywhere.</li>
           <li>This data is kept in the same local database, with the same protections, as the data described above, and is never sold or shared.</li>
@@ -68,7 +97,9 @@
         <h2>Removing access and deleting data</h2>
         <ul>
           <li>The owner can revoke Ledger's access to Google at any time from the Google Account permissions page: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. After that, Ledger can no longer read Gmail or Calendar.</li>
-          <li>Deleting Ledger's data folder (<code>~/Library/Application Support/Ledger</code>) removes every local copy.</li>
+          <li>The owner can disconnect any account in Ledger's Settings. Disconnecting removes that account's sign-in from the Keychain, ends the connection at the provider where the provider allows it (Plaid, Google, and Zoho; a GitHub token or an iCloud app-specific password is revoked by the owner on GitHub or at account.apple.com), and deletes that account's mail, events, activity, or bank accounts, transactions, and balance history from Ledger's database.</li>
+          <li>Some things stay after a disconnect, on the owner's Mac only: to-do items the owner made from emails; the owner's own category rules and savings goals, with the amounts already moved in and out of them; and earlier copies in the backups described above, until those backups are replaced (about five weeks for daily and weekly copies) or the owner deletes them.</li>
+          <li>To remove everything, the owner disconnects each account first, so no sign-in remains to sync again, then deletes Ledger's data folder (<code>~/Library/Application Support/Ledger</code>) and its log folder (<code>~/Library/Logs/Ledger</code>), and any exports the owner saved.</li>
         </ul>
 
         <h2>Changes</h2>
