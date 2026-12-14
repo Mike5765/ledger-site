@@ -22,7 +22,7 @@
       </header>
       <main class="glass">
         <h1>Privacy policy</h1>
-        <p class="meta">Last updated December 7, 2026</p>
+        <p class="meta">Last updated December 14, 2026</p>
 
         <h2>Who this covers</h2>
         <p>Ledger is a personal dashboard written by and for Michael Kelley (the "owner"). It runs only on the owner's Mac. It is not offered to the public, and it has no other users. This policy describes exactly what Ledger does with data, including data it receives from Google and from the owner's bank accounts.</p>
@@ -38,7 +38,7 @@
         <h2>Other accounts the owner can connect</h2>
         <p>Each is optional, read-only, and connected only by the owner:</p>
         <ul>
-          <li><strong>Zoho Mail</strong> (<code>ZohoMail.accounts.READ</code>, <code>ZohoMail.folders.READ</code>, <code>ZohoMail.messages.READ</code>): to show the owner's Zoho inbox beside Gmail.</li>
+          <li><strong>Zoho Mail</strong> (<code>ZohoMail.accounts.READ</code>, <code>ZohoMail.folders.READ</code>, <code>ZohoMail.messages.READ</code>): to show the owner's Zoho inbox on Ledger's DenaliOps side (described below), and beside Gmail if the owner chooses.</li>
           <li><strong>iCloud Calendar</strong>, through Apple's CalDAV server with an app-specific password: to show the owner's iCloud calendars and events.</li>
           <li><strong>GitHub</strong>, with a read-only token the owner creates: to show activity on the owner's own repositories (commits, pull requests, issues, checks, and security alerts).</li>
           <li><strong>Bank accounts through Plaid</strong>, described in the next section.</li>
@@ -56,12 +56,14 @@
 
         <h2>How the data is used</h2>
         <p>Data from every connected account is used only to show the owner's own information to the owner, on the owner's Mac. If the owner turns an email into a to-do item, that item, with the email's subject, is saved locally on the same Mac.</p>
+        <p>Ledger has two sides, Personal and DenaliOps (the owner's business), switched from the top of each page. Each side has its own to-do list and notes; Gmail shows on Personal and Zoho Mail on DenaliOps, unless the owner chooses to show both. The calendar is shared, and money, habits, weather, news, and GitHub are on Personal only. This only organizes the owner's own information on the owner's Mac; both sides are kept in the same local database, and nothing about either side is sent anywhere, except what the owner lets Claude see through the Claude connection described below.</p>
 
         <h2>Where the data is kept</h2>
         <ul>
           <li>Ledger stores its copies in a local database on the owner's Mac, in <code>~/Library/Application Support/Ledger</code>. The owner keeps the Mac's disk encrypted with FileVault. The copies are refreshed as Ledger syncs.</li>
           <li>What is kept: for each inbox, the 50 most recent conversations, plus pinned and starred mail of any age, and the full text of messages the owner has opened; calendar events from 35 days ago to 70 days ahead; GitHub activity from the last 120 days; the 30 latest headlines per news feed; and bank data for as long as the bank stays connected.</li>
-          <li>Sign-in tokens and passwords (Google, Zoho, iCloud, GitHub, and each bank) are stored in the macOS Keychain, never in the database or in any file.</li>
+          <li>Notes the owner writes in Ledger's Notebook, and the owner's to-do items, are kept in the same local database.</li>
+          <li>Sign-in tokens and passwords (Google, Zoho, iCloud, GitHub, and each bank), and the token for the Claude connection described below, are stored in the macOS Keychain, never in the database or in any file.</li>
           <li>Backups: Ledger copies its database within the same folder once a day, keeping the last 7 daily and 4 weekly copies, and before each update to its database structure. Copies made before an update are kept until the owner deletes them.</li>
           <li>Ledger writes a technical log to <code>~/Library/Logs/Ledger/ledger.log</code>, limited in size. Search text, sign-in codes, and tokens are removed from it before it is written.</li>
           <li>Spreadsheet (CSV) exports are saved only where the owner chooses.</li>
@@ -70,7 +72,7 @@
 
         <h2>Sharing</h2>
         <ul>
-          <li>Ledger does not send Google data, or any other connected account's data, to any server or third party. There is no Ledger server. Data travels only between each provider and the owner's Mac, over encrypted connections.</li>
+          <li>Ledger does not send Google data, or any other connected account's data, to any server or third party. There is no Ledger server. Data travels only between each provider and the owner's Mac, over encrypted connections. This includes the optional Claude connection described below, which never receives any connected account's data.</li>
           <li>Google data and bank data are never sold, shared, or transferred to anyone, and are never used for advertising.</li>
           <li>Google data and bank data are not used to develop, improve, or train artificial intelligence or machine learning models.</li>
           <li>No person other than the owner reads it.</li>
@@ -91,6 +93,16 @@
           <li>This data is kept in the same local database, with the same protections, as the data described above, and is never sold or shared.</li>
         </ul>
 
+        <h2>Claude connection (optional)</h2>
+        <ul>
+          <li>The owner can let Claude, Anthropic's AI assistant, add to Ledger. It is off until the owner turns it on in Ledger's Settings and adds Ledger to Claude Desktop or Claude Code on the same Mac. A small program that ships with Ledger then runs on the Mac and passes Claude's requests to Ledger.</li>
+          <li>Claude can add a to-do item or a note and list to-do items, each on the side the owner names, and mark a to-do item done. It cannot delete anything, and it cannot read email, calendar events, money, settings, or the text of notes.</li>
+          <li>What Claude receives back, and so what becomes part of the owner's Claude conversation, is limited to the number, title, and due date of to-do items the owner typed into Ledger, made from one of the owner's notes, or Claude added; whether each is starred or done; and the title of what Claude adds. Claude also sees the tools' fixed descriptions, which name the owner and DenaliOps, whenever Ledger is added to Claude. Anthropic handles that conversation under the owner's Claude account and <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+          <li>No Google data, and no data from Zoho, iCloud, GitHub, or any bank, is ever sent to Claude or Anthropic. To-do items Ledger made from an email, a bill, a card payment, a subscription, or GitHub are never listed for Claude and cannot be changed through it, because their titles come from those accounts.</li>
+          <li>The connection uses its own token, kept in the macOS Keychain, usable only for those four actions, and refused everywhere else in Ledger. Ledger refuses it from web pages and limits how often it can be used. Ledger keeps a list of Claude's last 10 actions (what was done and when, not what was in it), and the title of Claude's latest addition for its Undo prompt, on the Mac.</li>
+          <li>Turning the connection off, or revoking its token in Settings, stops Claude's access at once. What Claude already received stays in the owner's Claude conversations, and in Claude's own history on the Mac, until the owner deletes it there.</li>
+        </ul>
+
         <h2>Google API Services User Data Policy</h2>
         <p>Ledger's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
@@ -98,8 +110,8 @@
         <ul>
           <li>The owner can revoke Ledger's access to Google at any time from the Google Account permissions page: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. After that, Ledger can no longer read Gmail or Calendar.</li>
           <li>The owner can disconnect any account in Ledger's Settings. Disconnecting removes that account's sign-in from the Keychain, ends the connection at the provider where the provider allows it (Plaid, Google, and Zoho; a GitHub token or an iCloud app-specific password is revoked by the owner on GitHub or at account.apple.com), and deletes that account's mail, events, activity, or bank accounts, transactions, and balance history from Ledger's database.</li>
-          <li>Some things stay after a disconnect, on the owner's Mac only: to-do items the owner made from emails; the owner's own category rules and savings goals, with the amounts already moved in and out of them; and earlier copies in the backups described above, until those backups are replaced (about five weeks for daily and weekly copies) or the owner deletes them.</li>
-          <li>To remove everything, the owner disconnects each account first, so no sign-in remains to sync again, then deletes Ledger's data folder (<code>~/Library/Application Support/Ledger</code>) and its log folder (<code>~/Library/Logs/Ledger</code>), and any exports the owner saved.</li>
+          <li>Some things stay after a disconnect, on the owner's Mac only: to-do items the owner made from emails, and the owner's notes; the owner's own category rules and savings goals, with the amounts already moved in and out of them; and earlier copies in the backups described above, until those backups are replaced (about five weeks for daily and weekly copies) or the owner deletes them.</li>
+          <li>To remove everything, the owner disconnects each account first, so no sign-in remains to sync again, revokes the Claude connection's token in Settings and removes Ledger from Claude Desktop or Claude Code, then deletes Ledger's data folder (<code>~/Library/Application Support/Ledger</code>) and its log folder (<code>~/Library/Logs/Ledger</code>), and any exports the owner saved.</li>
         </ul>
 
         <h2>Changes</h2>
